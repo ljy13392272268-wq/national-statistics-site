@@ -39,7 +39,7 @@
   </section>
 
   <section class="latest" aria-label="Latest releases">
-    <div class="latest-kicker">Latest releases</div>
+    <div class="latest-kicker">Latest releases<span class="latest-note">Newer than the 2015–2024 series below — not on the year slider.</span></div>
     <div class="latest-grid">
       <div class="latest-item">
         <div class="latest-value">$30.77T</div>
@@ -169,6 +169,7 @@
   <section class="panel panel-chart">
     <div class="panel-head">
       <h3>Macro pulse</h3>
+      <div class="chart-legend chart-legend-head"><span><i style="background:#b3402a"></i>GDP growth</span><span><i style="background:#c98a1b"></i>Inflation</span></div>
     </div>
     <div id="pulse-chart"></div>
     <p class="source-line" id="pulse-caption"></p>
@@ -178,7 +179,7 @@
 
   <section class="panel">
     <h3>How to read this site</h3>
-    <p class="panel-sub">40 indicators across 8 topics, 10 years (2015–2024), and all 50 states. Drag the year slider above to move every card and chart to that year; open a topic page for one subject in depth; compare the states side by side; or download every number as a CSV from the data table. National series come from World Bank WDI; state figures from the U.S. Bureau of Economic Analysis and the U.S. Census Bureau; the Latest releases band carries the newest BEA releases (November 25, 2026).</p>
+    <p class="panel-sub">40 indicators across 5 topics, 10 years (2015–2024), and all 50 states. Drag the year slider above to move every card and chart to that year; open a topic page for one subject in depth; compare the states side by side; or download every number as a CSV from the data table. National series come from World Bank WDI; state figures from the U.S. Bureau of Economic Analysis and the U.S. Census Bureau; the Latest releases band carries the newest BEA releases (November 25, 2026).</p>
   </section>
 
   <section class="section">
@@ -251,7 +252,7 @@
     <p><strong>America in Numbers.</strong> An independent statistics site. National
     figures: World Bank Open Data, 2015–2024. State figures: U.S. Bureau of
     Economic Analysis (GDP 2024) and U.S. Census Bureau (2020 Decennial
-    Census). Compiled 26 November 2026.</p>
+    Census). Compiled 29 November 2026.</p>
   </footer>
 </main>
 
@@ -298,7 +299,8 @@
       ],
       tickFormat: function (v) { return C.pctTick(v); },
       height: 140,
-      marks: marks
+      marks: marks,
+      noLegend: true
     });
   }
   var gv = D.INDICATORS.gdpGrowth.values, cv = D.INDICATORS.cpi.values;

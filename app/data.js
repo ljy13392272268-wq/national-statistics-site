@@ -99,7 +99,7 @@ const INDICATORS = {
     values: [74.5542024462761, 85.5444212887222, 87.2748891687657, 88.498903165152, 89.4302848575712, 90.34470367, 91.2684021, 92.72850037, 93.52559662, 94.69380188] },
 };
 
-// Land area of the United States, sq. km (World Bank, AG.SRF.TOTL.K2, 2024).
+// Surface area of the United States, sq. km (World Bank, AG.SRF.TOTL.K2, 2024).
 const SURFACE_AREA_KM2 = 9831510;
 
 // States: the 50 states, ordered by 2024 GDP.

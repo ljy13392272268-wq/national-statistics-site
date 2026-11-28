@@ -129,8 +129,8 @@
       <label>$<input id="calc-amount" type="number" min="0" step="any" value="100"></label>
       <label>in <select id="calc-from"></select></label>
       <span class="calc-eq">is worth</span>
-      <output id="calc-result">$132.35</output>
-      <label>in <select id="calc-to"></select></label>
+      <span class="calc-result-wrap"><output id="calc-result">$132.35</output>
+      <label>in <select id="calc-to"></select></label></span>
     </div>
     <p class="source-line">Method: the converter compounds the World Bank annual consumer-price inflation rates (indicator FP.CPI.TOTL.ZG) into an index with 2015 = 100, then converts by the index ratio. Source: World Bank Open Data, 2015–2024.</p>
   </section>
@@ -219,7 +219,7 @@
     var from = Number(fromEl.value), to = Number(toEl.value);
     var out = document.getElementById("calc-result");
     if (isNaN(amt) || amt < 0) { out.textContent = "—"; return; }
-    out.textContent = "$" + (amt * cpiIndex[to] / cpiIndex[from]).toFixed(2);
+    out.textContent = "$" + (amt * cpiIndex[to] / cpiIndex[from]).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   [amtEl, fromEl, toEl].forEach(function (el) {
     el.addEventListener("input", calcInflation);

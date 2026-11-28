@@ -35,30 +35,32 @@
     <div class="kicker">States</div>
     <h1>50 states, side by side</h1>
     <p class="lede">California's economy ($4.05 trillion in 2024) is about 87 times Vermont's
-    ($46 billion). New York makes $114,950 per person; Mississippi
-    makes $53,420. Compare every state on GDP, population and GDP per
+    ($46.28 billion). GDP per person is $114,950 in New York and $53,420 in
+    Mississippi. Compare every state on GDP, population and GDP per
     person — sort the table, or search for a state by name.</p>
     <p class="meta-line">GDP 2024 · Population: 2020 Decennial Census ·
     Sources: U.S. Bureau of Economic Analysis and U.S. Census Bureau.</p>
   </section>
 
   <section class="panel" id="state-map-panel">
-    <h3>All 50 states at a glance</h3>
-    <p class="panel-sub" id="map-sub">Shaded by GDP 2024 — use the ranking buttons below to switch to population or GDP per person.</p>
+    <div class="panel-head">
+      <h3>All 50 states at a glance</h3>
+      <div class="chart-switch" role="group" aria-label="Rank states by">
+        <button type="button" data-metric="gdp" aria-pressed="true">GDP</button>
+        <button type="button" data-metric="pop" aria-pressed="false">Population</button>
+        <button type="button" data-metric="gdppc" aria-pressed="false">GDP per person</button>
+      </div>
+    </div>
+    <p class="panel-sub" id="map-sub">Shaded by GDP 2024 — use the ranking buttons above to switch to population or GDP per person.</p>
     <div class="tile-grid" id="tile-grid" role="list" aria-label="All 50 states, tile grid"></div>
     <p class="tile-readout" id="tile-readout">Hover or tap a state to see its value.</p>
     <div class="tile-legend" id="tile-legend"></div>
-    <p class="source-line">A tile grid, not a map to scale. GDP: U.S. Bureau of Economic Analysis, 2024. Population: 2020 Decennial Census.</p>
+    <p class="source-line">A tile grid, not to scale; five groups of ten states, darkest = highest. GDP: BEA 2024; population: 2020 Census.</p>
   </section>
 
   <section class="panel">
     <h3 id="state-chart-title">The ten largest states by GDP</h3>
-    <p class="panel-sub">Switch the ranking to see the ten largest states by GDP, population or GDP per person.</p>
-    <div class="chart-switch" role="group" aria-label="Rank states by">
-      <button type="button" data-metric="gdp" aria-pressed="true">GDP</button>
-      <button type="button" data-metric="pop" aria-pressed="false">Population</button>
-      <button type="button" data-metric="gdppc" aria-pressed="false">GDP per person</button>
-    </div>
+    <p class="panel-sub">Switches with the buttons above.</p>
     <div id="state-chart"></div>
     <p class="source-line" id="state-chart-source">GDP 2024, billion USD. Source: U.S.
     Bureau of Economic Analysis.</p>
@@ -73,7 +75,7 @@
       <table class="data-table" id="state-table">
         <thead>
           <tr>
-            <th>#</th>
+            <th>Row</th>
             <th data-sort="name">State</th>
             <th class="num" data-sort="gdp">GDP 2024</th>
             <th class="num" data-sort="pop">Population 2020</th>

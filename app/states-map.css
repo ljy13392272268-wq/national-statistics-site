@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 46px;
+  height: 44px;
   border: 1px solid rgba(28, 43, 51, 0.14);
   border-radius: 6px;
   font: inherit;
@@ -23,6 +23,7 @@
 }
 .tile:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tile.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tile-empty { visibility: hidden; }
 .tile-readout {
   font-size: 14px;

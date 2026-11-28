@@ -90,8 +90,9 @@
     tile.style.gridRow = String(POS[abbr][1] + 1);
     tile.setAttribute("aria-label", r.name);
     tile.addEventListener("mouseenter", function () { showValue(r); });
+    tile.addEventListener("mouseleave", function () { if (selected) showValue(selected); });
     tile.addEventListener("focus", function () { showValue(r); });
-    tile.addEventListener("click", function () { showValue(r); jumpTo(r); });
+    tile.addEventListener("click", function () { select(r, true); });
     grid.appendChild(tile);
     cells[abbr] = tile;
   });
@@ -141,7 +142,7 @@
     }
     legend.innerHTML = html;
     if (sub) sub.textContent = "Shaded by " + m.label +
-      " — use the ranking buttons below to switch to GDP, population or GDP per person.";
+      " — use the ranking buttons above to switch to GDP, population or GDP per person.";
   }
   function showValue(r) {
     var m = METRICS[metric];
@@ -156,11 +157,28 @@
     tr.classList.add("row-flash");
     tr.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  // The selected state keeps a crimson outline and its value in the
+  // readout; hovering previews another state without moving the
+  // selection, and switching metric re-reads the selected state.
+  var selected = null;
+  function select(r, scroll) {
+    if (selected) {
+      var old = cells[selected.abbr];
+      if (old) old.classList.remove("selected");
+    }
+    selected = r;
+    var tile = cells[r.abbr];
+    if (tile) tile.classList.add("selected");
+    showValue(r);
+    if (scroll) jumpTo(r);
+  }
   document.querySelectorAll("[data-metric]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       metric = btn.getAttribute("data-metric");
       paint();
+      if (selected) showValue(selected);
     });
   });
   paint();
+  select(byAbbr.CA, false);
 })();

@@ -72,7 +72,7 @@
       <div class="stat-year"></div>
     </div>
     <div class="stat">
-      <div class="stat-label">Land area</div>
+      <div class="stat-label">Surface area</div>
       <div class="stat-value">9,831,510</div>
       <div class="stat-sub">square kilometres</div>
       <div class="stat-year">2024</div>
@@ -113,7 +113,7 @@
   <section class="section">
     <h2>Environment data, 2015–2024</h2>
     <div class="table-scroll" id="env-table"></div>
-    <p class="source-line">Source: World Bank Open Data. Land area: 9,831,510 sq. km (2024).
+    <p class="source-line">Source: World Bank Open Data. Surface area: 9,831,510 sq. km (2024, includes inland water).
     Renewable energy is last reported for 2021; PM2.5 for 2023.</p>
     <p class="source-line" id="env-count"></p>
   </section>
@@ -162,7 +162,7 @@
   S.seriesTable(document.getElementById("env-table"),
     ["co2Pc", "renewablePct", "forestPct", "pm25", "agriLandPct"]);
   document.getElementById("env-count").textContent =
-    "Five indicators, " + window.USA.YEARS.length + " years each, plus the land area.";
+    "Five indicators, " + window.USA.YEARS.length + " years each, plus the surface area.";
 })();
 </script>
 </body>

@@ -6,7 +6,7 @@
   --paper-soft: #f3eee3;
   --ink: #1c2b33;
   --ink-soft: #43545c;
-  --muted: #66767d;
+  --muted: #5f6f76;
   --line: #ddd5c4;
   --accent: #b3402a;
   --accent-dark: #8f2f1e;
@@ -189,6 +189,18 @@ a.stat::after { content: "→"; position: absolute; right: 12px; bottom: 7px; co
   text-transform: uppercase;
   font-size: 11.5px;
   margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.latest-note {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 400;
 }
 .latest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .latest-value { font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 700; line-height: 1.15; }
@@ -219,6 +231,9 @@ a.stat::after { content: "→"; position: absolute; right: 12px; bottom: 7px; co
 .calc-row input[type="number"] { width: 110px; font: inherit; font-size: 14.5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
 .calc-row output { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700; color: var(--accent); }
 .calc-eq { color: var(--ink-soft); }
+/* The result amount and its "in [year]" travel together, so a narrow
+   screen never leaves "in 2024" alone on its own line. */
+.calc-result-wrap { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
 /* --- chart panels -------------------------------------------------------- */
 .panel {
@@ -241,6 +256,10 @@ a.stat::after { content: "→"; position: absolute; right: 12px; bottom: 7px; co
 }
 .panel-head h3 { margin: 0; }
 .chart-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+/* The pulse chart's legend lives in the panel title row instead of below
+   the chart, so it stays above the 800px fold. */
+.chart-legend-head { font-size: 11px; margin-top: 0; gap: 10px; }
+.chart-legend-head i { width: 11px; height: 11px; }
 .chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 /* Two chart panels side by side on the overview, stacked below 900px. */
 .chart-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
@@ -309,13 +328,20 @@ button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); 
 
 /* --- tables -------------------------------------------------------------- */
 .table-scroll { overflow-x: auto; margin: 14px 0; border-radius: var(--radius); border: 1px solid var(--line); }
-table.data-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; min-width: 640px; }
+.table-hint { display: none; }
+table.data-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; }
+/* Only the 7-column indicator table gets a minimum width; the shorter
+   tables (Latest releases, Q3) shrink to fit their panel instead. */
+table.data-table.table-wide { min-width: 640px; }
 .data-table th, .data-table td { padding: 6px 12px; text-align: left; border-bottom: 1px solid #eee6d6; line-height: 1.45; }
-.data-table thead th { background: var(--ink); color: #f2ede1; font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+.data-table thead th { background: var(--ink); color: #f2ede1; font-weight: 600; white-space: nowrap; position: sticky; top: 0; z-index: 3; }
 .data-table tbody tr:nth-child(even) { background: #fbf8f1; }
 .data-table td.num, .data-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .data-table td.num { white-space: nowrap; }
 .data-table td:last-child { white-space: nowrap; }
+/* The Latest releases source column may wrap, so the table fits its
+   panel instead of forcing the long source strings onto one line. */
+#latest-releases .data-table td:last-child { white-space: normal; }
 .data-table td.up { color: var(--teal); }
 .data-table td.down { color: var(--accent); }
 .data-table th.sortable { cursor: pointer; }
@@ -386,5 +412,12 @@ footer .to-top { float: right; }
   .link-grid, .about-grid { grid-template-columns: 1fr; }
   .link-card-wide { display: block; }
   .link-card-wide .go { margin-top: 10px; }
-  table.data-table { min-width: 560px; }
+  table.data-table.table-wide { min-width: 560px; }
+  /* On phones the wide indicator table keeps its first column pinned
+     while the rest scrolls, with a hint above it. */
+  .table-hint { display: block; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .table-wide th:first-child, .table-wide td:first-child { position: sticky; left: 0; z-index: 2; }
+  .table-wide thead th:first-child { z-index: 4; }
+  .table-wide tbody td:first-child { background: #fff; box-shadow: 1px 0 0 var(--line); }
+  .table-wide tbody tr:nth-child(even) td:first-child { background: #fbf8f1; }
 }

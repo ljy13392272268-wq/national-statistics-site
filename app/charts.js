@@ -64,10 +64,13 @@ function lineChart(el, opts) {
       }
     });
   }
-  // Ten year labels fit at desktop width; below 560px, drop every other one.
+  // Ten year labels fit at desktop width; below 560px, drop every other
+  // one — and always drop the second-to-last, so 2023 and 2024 never crowd
+  // the right end.
   const every = W < 560 ? 2 : 1;
   for (let i = 0; i < years.length; i++) {
     if (i % every !== 0 && i !== years.length - 1) continue;
+    if (every === 2 && i === years.length - 2) continue;
     s += `<text x="${x(i)}" y="${H - 9}" text-anchor="middle" font-family="inherit" font-size="${fs}" fill="#5a6b70">${years[i]}</text>`;
   }
   opts.series.forEach((series, si) => {
@@ -85,7 +88,9 @@ function lineChart(el, opts) {
     });
   });
   // End labels: one per series, nudged apart when they would collide, with
-  // a paper halo so they stay readable over a line.
+  // a paper halo so they stay readable over a line. A label is also nudged
+  // off any gridline it would sit on — a line through the text reads as a
+  // strikethrough.
   const ends = [];
   opts.series.forEach((series, si) => {
     const color = series.color || CHART_COLORS[si % CHART_COLORS.length];
@@ -100,15 +105,28 @@ function lineChart(el, opts) {
       color
     });
   });
+  const gridYs = ticks.map((t) => y(t));
+  ends.forEach((l) => {
+    for (const gy of gridYs) {
+      if (Math.abs(l.y - gy) < 6) { l.y = l.y >= gy ? gy + 7 : gy - 7; break; }
+    }
+  });
   ends.sort((a, b) => a.y - b.y);
   let prevY = -Infinity;
   ends.forEach((l) => {
-    if (l.y - prevY < 15) l.y = prevY + 15;
+    if (l.y - prevY < 18) l.y = prevY + 18;
     prevY = l.y;
+    // A paper chip behind the label: the gridlines here are ~15px apart,
+    // so a 13px label cannot sit between two of them with clearance — the
+    // chip hides the line behind the text instead of letting it read as
+    // a strikethrough.
+    const w = l.label.length * 7.5 + 8;
+    const rx = l.right ? l.x - w : l.x;
+    s += `<rect x="${rx.toFixed(1)}" y="${(l.y - 13).toFixed(1)}" width="${w.toFixed(1)}" height="18" rx="2" fill="#faf7f1"/>`;
     s += `<text x="${l.x}" y="${l.y}" text-anchor="${l.right ? "end" : "start"}" font-size="13" font-weight="700" fill="${l.color}" stroke="#faf7f1" stroke-width="3" paint-order="stroke">${l.label}</text>`;
   });
   s += `</svg>`;
-  if (opts.series.length > 1) {
+  if (opts.series.length > 1 && !opts.noLegend) {
     s += `<div class="chart-legend">` + opts.series.map((series, si) =>
       `<span><i style="background:${series.color || CHART_COLORS[si % CHART_COLORS.length]}"></i>${series.name}</span>`).join("") + `</div>`;
   }
@@ -147,7 +165,9 @@ function barChart(el, opts) {
     if (opts.showValues) {
       s += `<text x="${(x(i) + bw / 2).toFixed(1)}" y="${(y(v) - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#33424a">${opts.tickFormat(v)}</text>`;
     }
-    if (i % every === 0 || i === years.length - 1) {
+    // Below 560px, drop every other year — and always drop the
+    // second-to-last, so 2023 and 2024 never crowd the right end.
+    if ((i % every === 0 || i === years.length - 1) && !(every === 2 && i === years.length - 2)) {
       s += `<text x="${(x(i) + bw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-family="inherit" font-size="${fs}" fill="#5a6b70">${years[i]}</text>`;
     }
   });

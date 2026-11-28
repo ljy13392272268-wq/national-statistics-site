@@ -113,4 +113,22 @@ function downloadCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-Object.assign(window.SITE, { seriesTable, enableSorting, enableFilter, downloadCsv });
+// A separate states-only CSV: the combined file's second section has
+// three columns against the national table's thirteen, which misaligns
+// it in a spreadsheet.
+function downloadStatesCsv() {
+  const lines = ["name,GDP 2024 (million USD),population 2020 (census)"];
+  window.USA.STATES.forEach((s) => {
+    lines.push(`"${s.name}",${s.gdp2024},${s.pop2020}`);
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "america-states.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+Object.assign(window.SITE, { seriesTable, enableSorting, enableFilter, downloadCsv, downloadStatesCsv });
