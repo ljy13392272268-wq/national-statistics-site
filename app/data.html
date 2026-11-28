@@ -123,11 +123,11 @@
     var tr = document.createElement("tr");
     tr.setAttribute("data-section", sectionOf[key] || "all");
     if (KEYWORDS[key]) tr.setAttribute("data-keywords", KEYWORDS[key]);
-    tr.innerHTML = "<td><strong>" + ind.label + "</strong></td><td>" + ind.unit +
+    tr.innerHTML = "<td title=\"" + ind.code + " · World Bank WDI\"><strong>" + ind.label + "</strong></td><td>" + ind.unit +
       "</td><td class=\"num\"><strong>" + S.formatValue(key, latest.value, FMT[key] || "auto") +
       "</strong></td><td class=\"num\">" + (latest.year === null ? "—" : latest.year) +
       "</td><td class=\"num\">" + (first === null || first === undefined ? "—" : S.formatValue(key, first, FMT[key] || "auto")) +
-      "</td><td class=\"num\">" + change + "</td><td>World Bank</td>";
+      "</td><td class=\"num\">" + change + "</td><td>World Bank WDI</td>";
     tbody.appendChild(tr);
   });
 

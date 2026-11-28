@@ -1,0 +1,59 @@
+/* Tile-grid map, states page only: 50 tiles in a roughly geographic
+   11 x 8 layout, shaded by the ranking metric. Loaded by states.html
+   only, so the overview's first load does not grow. */
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+  margin: 10px 0 6px;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border: 1px solid rgba(28, 43, 51, 0.14);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+}
+.tile:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tile-empty { visibility: hidden; }
+.tile-readout {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 6px 0 0;
+  min-height: 1.4em;
+}
+.tile-readout strong { color: var(--ink); }
+.tile-legend {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+.tile-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+  border: 1px solid rgba(28, 43, 51, 0.14);
+}
+/* The row a clicked tile jumps to. The id keeps this above the table's
+   even-row stripe. */
+#state-table tbody tr.row-flash td { background: #fbeeea; }
+
+/* --- phones -------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .tile-grid { gap: 3px; }
+  .tile { height: 28px; font-size: 8px; border-radius: 4px; }
+}

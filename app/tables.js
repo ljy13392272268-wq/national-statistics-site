@@ -16,7 +16,7 @@ function seriesTable(el, keys) {
     let unitLabel = ind.unit;
     if (key === "population") unitLabel = "million people";
     if (key === "gdp") unitLabel = "US$ trillion";
-    html += `<tr><td>${ind.label}</td><td>${unitLabel}</td>`;
+    html += `<tr><td title="${ind.code} · World Bank WDI">${ind.label}</td><td>${unitLabel}</td>`;
     ind.values.forEach((v) => {
       html += `<td class="num">${v === null ? "—" : fmtCell(ind, v)}</td>`;
     });
@@ -92,11 +92,11 @@ function enableFilter(input, table) {
 // The file is generated in the browser from the site's own data; no request.
 function downloadCsv() {
   const years = window.USA.YEARS;
-  const lines = ["indicator,unit," + years.join(",")];
+  const lines = ["code,indicator,unit," + years.join(",")];
   Object.keys(window.USA.INDICATORS).forEach((key) => {
     const ind = window.USA.INDICATORS[key];
     const cells = ind.values.map((v) => (v === null ? "" : String(v)));
-    lines.push(`"${ind.label}","${ind.unit}",${cells.join(",")}`);
+    lines.push(`"${ind.code}","${ind.label}","${ind.unit}",${cells.join(",")}`);
   });
   lines.push("");
   lines.push("States: name,GDP 2024 (million USD),population 2020 (census)");

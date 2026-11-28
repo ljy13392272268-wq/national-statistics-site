@@ -176,6 +176,11 @@
   </section>
   </div>
 
+  <section class="panel">
+    <h3>How to read this site</h3>
+    <p class="panel-sub">40 indicators across 8 topics, 10 years (2015–2024), and all 50 states. Drag the year slider above to move every card and chart to that year; open a topic page for one subject in depth; compare the states side by side; or download every number as a CSV from the data table. National series come from World Bank WDI; state figures from the U.S. Bureau of Economic Analysis and the U.S. Census Bureau; the Latest releases band carries the newest BEA releases (November 25, 2026).</p>
+  </section>
+
   <section class="section">
     <h2>At a glance</h2>
     <p>Latest value of each headline indicator, and how far it has moved since 2015. Change is in percentage points for rates and shares, and percent change otherwise.</p>
@@ -351,10 +356,10 @@
       tone = delta >= 0 ? " up" : " down";
     }
     var tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + ind.label + "</td><td class=\"num\"><strong>" +
+    tr.innerHTML = "<td title=\"" + ind.code + " · World Bank WDI\">" + ind.label + "</td><td class=\"num\"><strong>" +
       S.formatValue(key, latest.value, GLANCE_FMT[key] || "auto") + "</strong> · " + unitLabel(ind) +
       "</td><td class=\"num\">" + latest.year + "</td><td class=\"num" + tone + "\">" + changeText +
-      "</td><td>World Bank</td>";
+      "</td><td>World Bank WDI</td>";
     tbody.appendChild(tr);
   });
 
