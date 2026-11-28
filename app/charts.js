@@ -97,11 +97,15 @@ function lineChart(el, opts) {
     const lastI = series.values.map((v, i) => (v === null ? -1 : i)).filter((i) => i >= 0).pop();
     if (lastI === undefined || lastI < 0) return;
     const lx = x(lastI);
+    // The endpoint label may use its own format (opts.endFormat) while the
+    // axis keeps opts.tickFormat — e.g. a 1-decimal endpoint on an integer
+    // axis, so the label agrees with the caption below the chart.
+    const endFormat = opts.endFormat || opts.tickFormat;
     ends.push({
       x: lx > W - R - 64 ? lx - 8 : lx + 8,
       right: lx > W - R - 64,
       y: y(series.values[lastI]) + 4,
-      label: opts.tickFormat(series.values[lastI]),
+      label: endFormat(series.values[lastI]),
       color
     });
   });

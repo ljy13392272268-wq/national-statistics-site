@@ -147,7 +147,7 @@
   S.enableFilter(document.getElementById("state-search"), table);
 
   var METRICS = {
-    gdp: { label: "GDP 2024, billion USD", title: "The ten largest states by GDP", fmt: function (v) { return Math.round(v / 1000).toLocaleString("en-US"); }, source: "GDP 2024, billion USD. Source: U.S. Bureau of Economic Analysis." },
+    gdp: { label: "GDP 2024, trillion USD", title: "The ten largest states by GDP", fmt: function (v) { return "$" + (v / 1000000).toFixed(2) + "T"; }, source: "GDP 2024, trillion USD. Source: U.S. Bureau of Economic Analysis." },
     pop: { label: "Population 2020", title: "The ten largest states by population", fmt: function (v) { return (v / 1000000).toFixed(1) + "M"; }, source: "Population, 2020 Decennial Census. Source: U.S. Census Bureau." },
     gdppc: { label: "GDP per person, USD", title: "The ten largest states by GDP per person", fmt: function (v) { return Math.round(v).toLocaleString("en-US"); }, source: "GDP per person, USD (2024 GDP divided by 2020 census population). Sources: U.S. Bureau of Economic Analysis and U.S. Census Bureau." }
   };

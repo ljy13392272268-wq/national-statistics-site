@@ -58,7 +58,7 @@
     <div class="table-scroll">
       <table class="data-table table-wide" id="full-table">
         <thead>
-          <tr><th>Indicator</th><th>Unit</th><th class="num">Latest value</th><th class="num">Year</th><th class="num">2015 value</th><th class="num">Change since 2015</th><th>Source</th></tr>
+          <tr><th>Indicator</th><th>Unit</th><th class="num">Latest value</th><th class="num">Year</th><th class="num">2015 value</th><th class="num">Change since 2015</th><th>Source (WDI code)</th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -132,7 +132,7 @@
       "</td><td class=\"num\"><strong>" + S.formatValue(key, latest.value, FMT[key] || "auto") +
       "</strong></td><td class=\"num\">" + (latest.year === null ? "—" : latest.year) +
       "</td><td class=\"num\">" + (first === null || first === undefined ? "—" : S.formatValue(key, first, FMT[key] || "auto")) +
-      "</td><td class=\"num\">" + change + "</td><td>World Bank WDI</td>";
+      "</td><td class=\"num\">" + change + "</td><td>" + ind.code + "</td>";
     tbody.appendChild(tr);
   });
 

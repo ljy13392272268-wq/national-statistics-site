@@ -6,7 +6,7 @@
 // Render a table of one indicator per row, years as columns, into el.
 function seriesTable(el, keys) {
   const years = window.USA.YEARS;
-  let html = `<table class="data-table"><thead><tr><th>Indicator</th><th>Unit</th>`;
+  let html = `<table class="data-table table-wide"><thead><tr><th>Indicator</th><th>Unit</th>`;
   years.forEach((y) => { html += `<th class="num">${y}</th>`; });
   html += `</tr></thead><tbody>`;
   keys.forEach((key) => {

@@ -163,7 +163,7 @@
     </div>
     <div id="trend-chart"></div>
     <p class="source-line" id="trend-caption"></p>
-    <p class="source-line">Source: World Bank Open Data, 2015–2024.</p>
+    <p class="source-line" id="trend-source">Source: World Bank Open Data, indicator SP.POP.TOTL, 2015–2024.</p>
   </section>
 
   <section class="panel panel-chart">
@@ -288,6 +288,10 @@
     document.getElementById("trend-caption").textContent =
       ind.label + ": " + S.formatValue(key, ind.values[yi], "auto") + " " +
       unitLabel(ind) + " (" + D.YEARS[yi] + ").";
+    // The source line names the selected indicator's code, matching the
+    // Macro pulse line next to it.
+    document.getElementById("trend-source").textContent =
+      "Source: World Bank Open Data, indicator " + ind.code + ", 2015–2024.";
   }
   // Real GDP growth against CPI inflation, 2015-2024; the 2020 dip is the
   // COVID-19 contraction, and the slider's year gets a guide line too.
@@ -338,7 +342,10 @@
   C.lineChart(document.getElementById("growth-chart"), {
     label: "GDP growth, % per year, 2015-2024",
     series: [{ name: "GDP growth", values: D.INDICATORS.gdpGrowth.values, color: "#b3402a" }],
-    tickFormat: function (v) { return v.toFixed(0) + "%"; }
+    tickFormat: function (v) { return v.toFixed(0) + "%"; },
+    // Endpoint in one decimal so it agrees with the caption ("+2.8%");
+    // the axis ticks stay integers.
+    endFormat: function (v) { return C.pctTick(v); }
   });
   var gVals = D.INDICATORS.gdpGrowth.values;
   var gLatest = S.latestOf("gdpGrowth");
