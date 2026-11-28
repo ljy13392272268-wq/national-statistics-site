@@ -369,6 +369,7 @@ footer .to-top { float: right; }
   .link-grid, .about-grid { grid-template-columns: repeat(2, 1fr); }
   .chart-duo { grid-template-columns: 1fr; }
   .stat-spark { display: none; }
+  .topnav { margin-left: 0; }
 }
 
 /* --- phones -------------------------------------------------------------- */
@@ -413,11 +414,15 @@ footer .to-top { float: right; }
   .link-card-wide { display: block; }
   .link-card-wide .go { margin-top: 10px; }
   table.data-table.table-wide { min-width: 560px; }
+  /* Only the World Bank 2025 table gets a non-wrapping source column on
+     phones; the Q3 table's last column ("+4.3% at an annual rate") would
+     re-break its card if it got the same treatment. */
+  #latest-releases .data-table.wb-2025 td:last-child { white-space: nowrap; }
   /* On phones the wide indicator table keeps its first column pinned
      while the rest scrolls, with a hint above it. */
   .table-hint { display: block; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
   .table-wide th:first-child, .table-wide td:first-child { position: sticky; left: 0; z-index: 2; }
-  .table-wide thead th:first-child { z-index: 4; }
+  .table-wide thead th:first-child { z-index: 4; box-shadow: 1px 0 0 var(--line); }
   .table-wide tbody td:first-child { background: #fff; box-shadow: 1px 0 0 var(--line); }
   .table-wide tbody tr:nth-child(even) td:first-child { background: #fbf8f1; }
 }

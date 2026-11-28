@@ -52,10 +52,14 @@
       </div>
     </div>
     <p class="panel-sub" id="map-sub">Shaded by GDP 2024 — use the ranking buttons above to switch to population or GDP per person.</p>
-    <div class="tile-grid" id="tile-grid" role="list" aria-label="All 50 states, tile grid"></div>
-    <p class="tile-readout" id="tile-readout">Hover or tap a state to see its value.</p>
-    <div class="tile-legend" id="tile-legend"></div>
-    <p class="source-line">A tile grid, not to scale; five groups of ten states, darkest = highest. GDP: BEA 2024; population: 2020 Census.</p>
+    <div class="map-cols">
+      <div class="tile-grid" id="tile-grid" role="list" aria-label="All 50 states, tile grid"></div>
+      <div class="map-side">
+        <p class="tile-readout" id="tile-readout">Hover or tap a state to see its value.</p>
+        <div class="tile-legend" id="tile-legend"></div>
+        <p class="source-line">A tile grid, not to scale; five groups of ten states, darkest = highest. GDP: BEA 2024; population: 2020 Census.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel">
@@ -71,6 +75,7 @@
     <div class="toolbar">
       <input type="search" id="state-search" placeholder="Search a state — try “Texas”" aria-label="Search states">
     </div>
+    <p class="table-hint">Swipe sideways for population, GDP per person and share.</p>
     <div class="table-scroll">
       <table class="data-table" id="state-table">
         <thead>

@@ -54,7 +54,7 @@
       <button type="button" data-section="education" aria-pressed="false">Education</button>
       <button type="button" data-section="environment" aria-pressed="false">Environment</button>
     </div>
-    <p class="table-hint">Swipe sideways to see Year, 2015 and Source.</p>
+    <p class="table-hint">Swipe sideways to see Year, 2015, change and source.</p>
     <div class="table-scroll">
       <table class="data-table table-wide" id="full-table">
         <thead>
@@ -117,10 +117,12 @@
     if (first !== null && first !== undefined && latest.value !== null) {
       if (ind.unit.indexOf("%") !== -1) {
         var pts = latest.value - first;
-        change = (pts >= 0 ? "+" : "") + pts.toFixed(1) + " pts";
+        change = Math.abs(pts) < 0.05 ? "unchanged"
+          : (pts >= 0 ? "+" : "") + pts.toFixed(1) + " pts";
       } else {
         var pct = ((latest.value - first) / Math.abs(first)) * 100;
-        change = (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+        change = Math.abs(pct) < 0.05 ? "unchanged"
+          : (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
       }
     }
     var tr = document.createElement("tr");
@@ -154,10 +156,10 @@
     count.textContent = shown + " of " + total + " indicators shown.";
   }
   search.addEventListener("input", applyFilters);
-  document.querySelectorAll("[data-section]").forEach(function (btn) {
+  document.querySelectorAll(".filter-row button[data-section]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       activeSection = btn.getAttribute("data-section");
-      document.querySelectorAll("[data-section]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      document.querySelectorAll(".filter-row button[data-section]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       btn.setAttribute("aria-pressed", "true");
       applyFilters();
     });

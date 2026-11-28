@@ -2,6 +2,21 @@
    11 x 8 layout, shaded by the ranking metric. Loaded by states.html
    only, so the overview's first load does not grow. */
 
+/* Two-column map panel: square tiles left, readout + legend + source
+   right. The 560px grid column makes each tile ~47px square (11 columns,
+   4px gaps), so the map reads as a map, not a strip of bars, at 256px. */
+.map-cols {
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: start;
+  margin-top: 10px;
+}
+.map-cols .tile-grid { margin: 0; }
+.map-cols .tile { height: 47px; font-size: 14px; }
+.map-side .tile-readout { margin: 0 0 10px; }
+.map-side .tile-legend { flex-direction: column; flex-wrap: nowrap; gap: 7px; margin-top: 0; }
+.map-side .source-line { margin-top: 12px; }
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(11, 1fr);
@@ -57,4 +72,11 @@
 @media (max-width: 760px) {
   .tile-grid { gap: 3px; }
   .tile { height: 28px; font-size: 8px; border-radius: 4px; }
+  /* Single column again on phones: grid on top, readout + legend + source
+     below it, as before. */
+  .map-cols { display: block; margin-top: 0; }
+  .map-cols .tile-grid { margin: 10px 0 6px; }
+  .map-cols .tile { height: 28px; font-size: 8px; }
+  .map-side .tile-readout { margin: 6px 0 0; }
+  .map-side .tile-legend { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
 }
