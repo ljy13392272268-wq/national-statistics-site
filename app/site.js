@@ -25,8 +25,12 @@ function fmtMillionPeople(v) {
   return v === null || v === undefined ? "—" : fmtNum(v / 1e6, 1) + " million";
 }
 function fmtUsdBillion(v) {
-  // State GDP is stored in million USD; show billions.
-  return v === null || v === undefined ? "—" : "$" + fmtNum(v / 1000, 2) + " billion";
+  // State GDP is stored in million USD. States at or above $1 trillion
+  // show in trillions ("$4.05 trillion", not "$4,048.11 billion");
+  // smaller states stay in billions ("$46.28 billion").
+  if (v === null || v === undefined) return "—";
+  if (v >= 1000000) return "$" + fmtNum(v / 1000000, 2) + " trillion";
+  return "$" + fmtNum(v / 1000, 2) + " billion";
 }
 
 // Latest non-null value of an indicator, with its year.
@@ -91,16 +95,22 @@ function fillStatCards(root, yearIdx) {
 
 // Year-on-year change of one indicator: percentage points for percent
 // series, percent change otherwise; empty for the first year in the series.
+// The change names the year it is measured against ("vs 2023"), and a
+// change smaller than half a displayed unit reads "unchanged" instead of
+// a signed zero ("-0.0 pts" is false precision, not a move).
 function yoyText(ind, i) {
   if (i <= 0) return "";
   const a = ind.values[i - 1], b = ind.values[i];
   if (a === null || a === undefined || b === null || b === undefined) return "";
+  const prevYear = window.USA.YEARS[i - 1];
   if (ind.unit.indexOf("%") !== -1) {
     const d = b - a;
-    return (d >= 0 ? "+" : "") + d.toFixed(1) + " pts";
+    if (Math.abs(d) < 0.05) return "unchanged";
+    return (d >= 0 ? "+" : "") + d.toFixed(1) + " pts vs " + prevYear;
   }
   const pct = ((b - a) / Math.abs(a)) * 100;
-  return (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+  if (Math.abs(pct) < 0.05) return "unchanged";
+  return (pct >= 0 ? "+" : "") + pct.toFixed(1) + "% vs " + prevYear;
 }
 
 function formatValue(key, value, fmtName) {
