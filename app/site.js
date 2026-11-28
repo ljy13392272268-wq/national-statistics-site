@@ -51,9 +51,11 @@ function changeSinceStart(key) {
 }
 
 // Fill a stat card: <div class="stat" data-ind="population" data-fmt="millionPeople">
-// The card's .stat-value and .stat-year come from the data; a sparkline of
-// the whole series is added when charts.js is loaded.
-function fillStatCards(root) {
+// The card's .stat-value, .stat-year and .stat-change come from the data; a
+// sparkline of the whole series is added when charts.js is loaded.
+// yearIdx picks the year shown (default: the latest non-null value); the
+// sparkline's dot and the year-on-year change follow it.
+function fillStatCards(root, yearIdx) {
   const scope = root || document;
   scope.querySelectorAll("[data-ind]").forEach((card) => {
     const key = card.getAttribute("data-ind");
@@ -61,11 +63,19 @@ function fillStatCards(root) {
     const ind = window.USA.INDICATORS[key];
     if (!ind) return;
     const latest = latestOf(key);
+    const idx = (yearIdx === undefined || yearIdx === null) ? latest.index : yearIdx;
     const valueEl = card.querySelector(".stat-value");
     const yearEl = card.querySelector(".stat-year");
     if (!valueEl) return;
-    valueEl.textContent = formatValue(key, latest.value, fmtName);
-    if (yearEl) yearEl.textContent = latest.year === null ? "no data" : String(latest.year);
+    valueEl.textContent = formatValue(key, ind.values[idx], fmtName);
+    if (yearEl) yearEl.textContent = window.USA.YEARS[idx] === undefined ? "no data" : String(window.USA.YEARS[idx]);
+    let changeEl = card.querySelector(".stat-change");
+    if (!changeEl) {
+      changeEl = document.createElement("span");
+      changeEl.className = "stat-change";
+      valueEl.parentNode.insertBefore(changeEl, valueEl.nextSibling);
+    }
+    changeEl.textContent = yoyText(ind, idx);
     if (window.CHARTS && window.CHARTS.sparkline) {
       let spark = card.querySelector(".stat-spark");
       if (!spark) {
@@ -74,9 +84,23 @@ function fillStatCards(root) {
         spark.setAttribute("aria-hidden", "true");
         card.appendChild(spark);
       }
-      spark.innerHTML = window.CHARTS.sparkline(ind.values, card.getAttribute("data-color") || "#b3402a");
+      spark.innerHTML = window.CHARTS.sparkline(ind.values, card.getAttribute("data-color") || "#b3402a", idx);
     }
   });
+}
+
+// Year-on-year change of one indicator: percentage points for percent
+// series, percent change otherwise; empty for the first year in the series.
+function yoyText(ind, i) {
+  if (i <= 0) return "";
+  const a = ind.values[i - 1], b = ind.values[i];
+  if (a === null || a === undefined || b === null || b === undefined) return "";
+  if (ind.unit.indexOf("%") !== -1) {
+    const d = b - a;
+    return (d >= 0 ? "+" : "") + d.toFixed(1) + " pts";
+  }
+  const pct = ((b - a) / Math.abs(a)) * 100;
+  return (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
 }
 
 function formatValue(key, value, fmtName) {

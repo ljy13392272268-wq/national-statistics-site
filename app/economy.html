@@ -78,6 +78,19 @@
     </div>
   </section>
 
+  <section class="panel" id="inflation-calculator">
+    <h3>Inflation calculator</h3>
+    <p class="panel-sub">What was $100 in 2015 worth in 2024? Convert an amount between any two years, 2015–2024.</p>
+    <div class="calc-row">
+      <label>$<input id="calc-amount" type="number" min="0" step="any" value="100"></label>
+      <label>in <select id="calc-from"></select></label>
+      <span class="calc-eq">is worth</span>
+      <output id="calc-result">$132.35</output>
+      <label>in <select id="calc-to"></select></label>
+    </div>
+    <p class="source-line">Method: the converter compounds the World Bank annual consumer-price inflation rates (indicator FP.CPI.TOTL.ZG) into an index with 2015 = 100, then converts by the index ratio. Source: World Bank Open Data, 2015–2024.</p>
+  </section>
+
   <section class="panel">
     <h3>GDP: ten years of growth</h3>
     <p class="panel-sub">GDP in current US dollars: $18.30 trillion in 2015, $21.38 trillion
@@ -136,6 +149,39 @@
   var S = window.SITE, C = window.CHARTS, D = window.USA;
   S.markActiveNav();
   S.fillStatCards(document);
+
+  // Inflation calculator: compound the annual CPI rates into an index
+  // (2015 = 100) and convert the amount by the index ratio.
+  var cpiVals = D.INDICATORS.cpi.values;
+  var cpiIndex = [100];
+  for (var ci = 1; ci < cpiVals.length; ci++) {
+    cpiIndex.push(cpiIndex[ci - 1] * (1 + cpiVals[ci] / 100));
+  }
+  var amtEl = document.getElementById("calc-amount");
+  var fromEl = document.getElementById("calc-from");
+  var toEl = document.getElementById("calc-to");
+  D.YEARS.forEach(function (y, i) {
+    [fromEl, toEl].forEach(function (sel) {
+      var o = document.createElement("option");
+      o.value = i;
+      o.textContent = y;
+      sel.appendChild(o);
+    });
+  });
+  fromEl.value = "0";
+  toEl.value = String(D.YEARS.length - 1);
+  function calcInflation() {
+    var amt = parseFloat(amtEl.value);
+    var from = Number(fromEl.value), to = Number(toEl.value);
+    var out = document.getElementById("calc-result");
+    if (isNaN(amt) || amt < 0) { out.textContent = "—"; return; }
+    out.textContent = "$" + (amt * cpiIndex[to] / cpiIndex[from]).toFixed(2);
+  }
+  [amtEl, fromEl, toEl].forEach(function (el) {
+    el.addEventListener("input", calcInflation);
+    el.addEventListener("change", calcInflation);
+  });
+  calcInflation();
 
   C.barChart(document.getElementById("gdp-chart"), {
     label: "GDP, current US dollars, 2015-2024",

@@ -35,56 +35,93 @@
       <div class="dateline">2015–2024 · 40 indicators · 50 states</div>
     </div>
     <h1>America in Numbers</h1>
-    <p class="lede">Population, economy, health, education and environment: ten years
-    of official United States figures, each with its source and year.</p>
+    <p class="lede">Population, economy, health, education and environment — ten years of figures, each with its source and year.</p>
+  </section>
+
+  <section class="year-bar" aria-label="Choose a year">
+    <label for="year">Year</label>
+    <input type="range" id="year" min="2015" max="2024" step="1" value="2024">
+    <output id="year-out" for="year">2024</output>
+    <span class="year-note">Cards and both charts follow the year.</span>
   </section>
 
   <section class="stats" aria-label="Key figures">
     <a class="stat" href="population.html" data-ind="population" data-fmt="millionPeople">
       <div class="stat-label">Population</div>
       <div class="stat-value">—</div>
+      <span class="stat-change"></span>
       <div class="stat-sub">people</div>
       <div class="stat-year"></div>
-      <div class="stat-source">World Bank</div>
+      <div class="stat-source">SP.POP.TOTL · World Bank WDI</div>
     </a>
     <a class="stat" href="economy.html" data-ind="gdp" data-fmt="usdTrillion">
       <div class="stat-label">GDP</div>
       <div class="stat-value">—</div>
+      <span class="stat-change"></span>
       <div class="stat-sub">current US$</div>
       <div class="stat-year"></div>
-      <div class="stat-source">World Bank</div>
+      <div class="stat-source">NY.GDP.MKTP.CD · World Bank WDI</div>
     </a>
     <a class="stat" href="economy.html" data-ind="gdpPc" data-fmt="usd">
       <div class="stat-label">GDP per capita</div>
       <div class="stat-value">—</div>
+      <span class="stat-change"></span>
       <div class="stat-sub">current US$</div>
       <div class="stat-year"></div>
-      <div class="stat-source">World Bank</div>
+      <div class="stat-source">NY.GDP.PCAP.CD · World Bank WDI</div>
     </a>
     <a class="stat" href="health.html" data-ind="lifeExp" data-fmt="num1">
       <div class="stat-label">Life expectancy</div>
       <div class="stat-value">—</div>
+      <span class="stat-change"></span>
       <div class="stat-sub">years at birth</div>
       <div class="stat-year"></div>
-      <div class="stat-source">World Bank</div>
+      <div class="stat-source">SP.DYN.LE00.IN · World Bank WDI</div>
     </a>
     <a class="stat" href="population.html" data-ind="urbanPct" data-fmt="pct1">
       <div class="stat-label">Urban population</div>
       <div class="stat-value">—</div>
+      <span class="stat-change"></span>
       <div class="stat-sub">share of population</div>
       <div class="stat-year"></div>
-      <div class="stat-source">World Bank</div>
+      <div class="stat-source">SP.URB.TOTL.IN.ZS · World Bank WDI</div>
     </a>
     <a class="stat" href="environment.html" data-ind="co2Pc" data-fmt="num1" data-color="#1f6f6b">
       <div class="stat-label">CO2 per capita</div>
       <div class="stat-value">—</div>
+      <span class="stat-change"></span>
       <div class="stat-sub">tonnes CO2e/person</div>
       <div class="stat-year"></div>
-      <div class="stat-source">World Bank</div>
+      <div class="stat-source">EN.GHG.CO2.PC.CE.AR5 · World Bank WDI</div>
+    </a>
+    <a class="stat" href="population.html" data-ind="fertility" data-fmt="num2">
+      <div class="stat-label">Fertility rate</div>
+      <div class="stat-value">—</div>
+      <span class="stat-change"></span>
+      <div class="stat-sub">births per woman</div>
+      <div class="stat-year"></div>
+      <div class="stat-source">SP.DYN.TFRT.IN · World Bank WDI</div>
+    </a>
+    <a class="stat" href="economy.html" data-ind="unemployment" data-fmt="pct1">
+      <div class="stat-label">Unemployment</div>
+      <div class="stat-value">—</div>
+      <span class="stat-change"></span>
+      <div class="stat-sub">share of labour force</div>
+      <div class="stat-year"></div>
+      <div class="stat-source">SL.UEM.TOTL.ZS · World Bank WDI</div>
+    </a>
+    <a class="stat" href="population.html" data-ind="internetPct" data-fmt="pct1">
+      <div class="stat-label">Internet use</div>
+      <div class="stat-value">—</div>
+      <span class="stat-change"></span>
+      <div class="stat-sub">share of population</div>
+      <div class="stat-year"></div>
+      <div class="stat-source">IT.NET.USER.ZS · World Bank WDI</div>
     </a>
   </section>
   <p class="stats-note">World Bank Open Data · each card opens its section.</p>
 
+  <div class="chart-duo">
   <section class="panel panel-chart">
     <div class="panel-head">
       <h3>Ten years at a glance</h3>
@@ -102,6 +139,16 @@
     <p class="source-line" id="trend-caption"></p>
     <p class="source-line">Source: World Bank Open Data, 2015–2024.</p>
   </section>
+
+  <section class="panel panel-chart">
+    <div class="panel-head">
+      <h3>Macro pulse</h3>
+    </div>
+    <div id="pulse-chart"></div>
+    <p class="source-line" id="pulse-caption"></p>
+    <p class="source-line">Source: World Bank Open Data, indicators NY.GDP.MKTP.KD.ZG and FP.CPI.TOTL.ZG, 2015–2024.</p>
+  </section>
+  </div>
 
   <section class="section">
     <h2>At a glance</h2>
@@ -181,7 +228,6 @@
 (function () {
   var S = window.SITE, C = window.CHARTS, D = window.USA;
   S.markActiveNav();
-  S.fillStatCards(document);
 
   var METRICS = {
     population: { name: "Population", fmt: function (v) { return (v / 1e6).toFixed(0) + "M"; } },
@@ -193,21 +239,57 @@
   function unitLabel(ind) {
     return ind.unit.replace(/^%\s*/, "");
   }
-  function drawTrend(key) {
+  // The trend chart follows the year slider: the chosen year gets a guide
+  // line, and the caption reads that year's value.
+  function drawTrend(key, yi) {
     var ind = D.INDICATORS[key];
     C.lineChart(document.getElementById("trend-chart"), {
       label: ind.label + ", 2015-2024",
       series: [{ name: ind.label, values: ind.values, color: "#b3402a" }],
-      tickFormat: METRICS[key].fmt
+      tickFormat: METRICS[key].fmt,
+      height: 140,
+      marks: [{ i: yi }]
     });
-    var latest = S.latestOf(key);
     document.getElementById("trend-caption").textContent =
-      ind.label + ": latest " + S.formatValue(key, latest.value, "auto") + " " +
-      unitLabel(ind) + " (" + latest.year + ").";
+      ind.label + ": " + S.formatValue(key, ind.values[yi], "auto") + " " +
+      unitLabel(ind) + " (" + D.YEARS[yi] + ").";
   }
+  // Real GDP growth against CPI inflation, 2015-2024; the 2020 dip is the
+  // COVID-19 contraction, and the slider's year gets a guide line too.
+  function drawPulse(yi) {
+    var marks = [{ i: 5, text: "COVID-19" }];
+    if (yi !== 5) marks.push({ i: yi });
+    C.lineChart(document.getElementById("pulse-chart"), {
+      label: "Real GDP growth and inflation, percent per year, 2015-2024",
+      series: [
+        { name: "GDP growth, real", values: D.INDICATORS.gdpGrowth.values, color: "#b3402a" },
+        { name: "Inflation, CPI", values: D.INDICATORS.cpi.values, color: "#c98a1b" }
+      ],
+      tickFormat: function (v) { return C.pctTick(v); },
+      height: 140,
+      marks: marks
+    });
+  }
+  var gv = D.INDICATORS.gdpGrowth.values, cv = D.INDICATORS.cpi.values;
+  var minI = 0, maxC = 0;
+  gv.forEach(function (v, i) { if (v < gv[minI]) minI = i; });
+  cv.forEach(function (v, i) { if (v > cv[maxC]) maxC = i; });
+  document.getElementById("pulse-caption").textContent =
+    "Real GDP growth fell to " + gv[minI].toFixed(1) + "% in " + D.YEARS[minI] +
+    " and rebounded to +" + gv[minI + 1].toFixed(1) + "% in " + D.YEARS[minI + 1] +
+    "; inflation peaked at " + cv[maxC].toFixed(1) + "% in " + D.YEARS[maxC] + ".";
   var select = document.getElementById("metric");
-  select.addEventListener("change", function () { drawTrend(select.value); });
-  drawTrend("population");
+  var slider = document.getElementById("year");
+  var yearIdx = 9;
+  function setYear(i) {
+    yearIdx = i;
+    document.getElementById("year-out").textContent = D.YEARS[i];
+    S.fillStatCards(document, i);
+    drawTrend(select.value, i);
+    drawPulse(i);
+  }
+  select.addEventListener("change", function () { drawTrend(select.value, yearIdx); });
+  slider.addEventListener("input", function () { setYear(Number(slider.value) - D.YEARS[0]); });
 
   C.barChart(document.getElementById("gdp-chart"), {
     label: "GDP, current US dollars, 2015-2024",
@@ -249,6 +331,8 @@
       "</td><td>World Bank</td>";
     tbody.appendChild(tr);
   });
+
+  setYear(9);
 })();
 </script>
 </body>

@@ -33,10 +33,12 @@ function chartSvgOpen(width, height, label) {
 }
 
 // Line chart; null values break the line, so source gaps stay visible.
+// opts.height overrides the default height; opts.marks is [{i, text}] — a
+// vertical guide at year index i, with an optional label above it.
 function lineChart(el, opts) {
   const years = window.USA.YEARS;
   const W = chartWidth(el);
-  const H = W < 560 ? 216 : 214;
+  const H = opts.height || (W < 560 ? 216 : 214);
   const L = W < 560 ? 52 : 64, R = 14, T = 16, B = 32;
   const fs = W < 560 ? 11 : 12;
   const all = opts.series.flatMap((s) => s.values.filter((v) => v !== null));
@@ -53,6 +55,15 @@ function lineChart(el, opts) {
     s += `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${opts.tickFormat(t)}</text>`;
   }
   s += `</g>`;
+  if (opts.marks) {
+    opts.marks.forEach((m) => {
+      const mx = x(m.i);
+      s += `<line x1="${mx.toFixed(1)}" y1="${T}" x2="${mx.toFixed(1)}" y2="${H - B}" stroke="#b3402a" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>`;
+      if (m.text) {
+        s += `<text x="${mx.toFixed(1)}" y="${T + 13}" text-anchor="middle" font-size="12" font-weight="700" fill="#b3402a" stroke="#faf7f1" stroke-width="3" paint-order="stroke">${m.text}</text>`;
+      }
+    });
+  }
   // Ten year labels fit at desktop width; below 560px, drop every other one.
   const every = W < 560 ? 2 : 1;
   for (let i = 0; i < years.length; i++) {
@@ -145,7 +156,8 @@ function barChart(el, opts) {
 }
 
 // A tiny trend line for a stat card. values: the indicator's ten yearly values.
-function sparkline(values, color) {
+// hi is the year index the dot marks (default: the latest non-null value).
+function sparkline(values, color, hi) {
   const W = 84, H = 28, P = 3;
   const nums = values.filter((v) => v !== null && v !== undefined);
   // Two points make a stub, not a trend; leave the card clean instead.
@@ -160,10 +172,10 @@ function sparkline(values, color) {
     d += (last === null ? "M" : "L") + x(i).toFixed(1) + "," + y(v).toFixed(1) + " ";
     last = v;
   });
-  const lastI = values.map((v, i) => (v === null || v === undefined ? -1 : i)).filter((i) => i >= 0).pop();
+  const hiI = (hi === undefined || hi === null) ? values.map((v, i) => (v === null || v === undefined ? -1 : i)).filter((i) => i >= 0).pop() : hi;
   let dot = "";
-  if (lastI !== undefined && lastI >= 0) {
-    dot = `<circle cx="${x(lastI).toFixed(1)}" cy="${y(values[lastI]).toFixed(1)}" r="2.2" fill="${color}"/>`;
+  if (hiI !== undefined && hiI >= 0 && values[hiI] !== null && values[hiI] !== undefined) {
+    dot = `<circle cx="${x(hiI).toFixed(1)}" cy="${y(values[hiI]).toFixed(1)}" r="2.2" fill="${color}"/>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/></svg>`.replace("</svg>", dot + "</svg>");
 }

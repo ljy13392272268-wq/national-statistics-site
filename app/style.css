@@ -87,7 +87,7 @@ a:hover { text-decoration: underline; }
 
 /* The overview's masthead: a dateline, the title, one line of context. */
 .masthead {
-  padding: 12px 0 9px;
+  padding: 10px 0 8px;
   border-bottom: 2px solid var(--ink);
 }
 .masthead-top {
@@ -106,7 +106,7 @@ a:hover { text-decoration: underline; }
   margin: 0;
 }
 .dateline { color: var(--muted); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
-.masthead h1 { font-size: 38px; line-height: 1.05; margin: 6px 0 4px; }
+.masthead h1 { font-size: 34px; line-height: 1.05; margin: 5px 0 3px; }
 .masthead .lede { font-size: 17.5px; line-height: 1.45; color: var(--ink-soft); margin: 0; }
 
 /* Section pages keep the older hero, tightened so the first chart below the
@@ -129,7 +129,7 @@ a:hover { text-decoration: underline; }
   color: var(--ink-soft);
   margin: 18px 0;
 }
-.source-line { color: var(--muted); font-size: 13px; margin-top: 5px; line-height: 1.4; }
+.source-line { color: var(--muted); font-size: 13px; margin: 5px 0 0; line-height: 1.4; }
 
 /* --- stat cards ---------------------------------------------------------- */
 .stats {
@@ -145,19 +145,19 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: var(--shadow);
-  padding: 6px 14px 5px;
+  padding: 4px 14px 3px;
   min-height: 76px;
   color: var(--ink);
+  line-height: 1.35;
 }
 a.stat:hover, a.stat:focus-visible { border-color: var(--accent); text-decoration: none; }
 a.stat::after { content: "→"; position: absolute; right: 12px; bottom: 7px; color: var(--accent); font-size: 14px; opacity: 0.75; }
-.stat-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-.stat-value { font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 700; color: var(--ink); margin: 2px 0 0; line-height: 1.15; }
+.stat-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.25; }
+.stat-value { font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 2px 0 0; line-height: 1.15; }
 .stat-sub { display: inline; font-size: 12px; color: var(--ink-soft); }
 .stat-year { display: inline; font-size: 12px; color: var(--muted); }
 .stat-year::before { content: " · "; }
-.stat-source { display: inline; font-size: 11px; color: var(--muted); }
-.stat-source::before { content: " · "; }
+.stat-source { display: block; font-size: 11px; color: var(--muted); line-height: 1.25; }
 .stat-spark {
   position: absolute;
   right: 14px;
@@ -169,6 +169,33 @@ a.stat::after { content: "→"; position: absolute; right: 12px; bottom: 7px; co
 }
 .stat-spark svg { width: 100%; height: 100%; }
 .stats-note { display: none; }
+.stat-change { display: inline; font-size: 12px; color: var(--muted); }
+.stat-change::after { content: " · "; }
+.stat-change:empty { display: none; }
+
+/* --- year slider --------------------------------------------------------- */
+.year-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 4px 14px;
+  margin: 9px 0 0;
+}
+.year-bar label { font-weight: 700; font-size: 14px; }
+.year-bar input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 120px; }
+.year-bar output { font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 700; min-width: 52px; text-align: center; }
+.year-bar .year-note { font-size: 13px; color: var(--muted); }
+
+/* --- inflation calculator ------------------------------------------------ */
+.calc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.calc-row label { display: flex; align-items: center; gap: 6px; }
+.calc-row input[type="number"] { width: 110px; font: inherit; font-size: 14.5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.calc-row output { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700; color: var(--accent); }
+.calc-eq { color: var(--ink-soft); }
 
 /* --- chart panels -------------------------------------------------------- */
 .panel {
@@ -192,6 +219,9 @@ a.stat::after { content: "→"; position: absolute; right: 12px; bottom: 7px; co
 .panel-head h3 { margin: 0; }
 .chart-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
 .chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+/* Two chart panels side by side on the overview, stacked below 900px. */
+.chart-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.chart-duo .panel { margin: 0; padding: 5px 16px; }
 .chart-switch { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .chart-switch label { font-weight: 600; font-size: 14px; }
 select, input[type="search"] {
@@ -288,6 +318,7 @@ footer .to-top { float: right; }
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
   .link-grid, .about-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-duo { grid-template-columns: 1fr; }
   .stat-spark { display: none; }
 }
 
@@ -303,6 +334,7 @@ footer .to-top { float: right; }
   .hero { padding-top: 10px; }
   .hero h1 { font-size: 30px; }
   .hero p.lede { font-size: 16px; }
+  .year-bar .year-note { display: none; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .stat { padding: 8px 11px 7px; min-height: 94px; }
   .stat-value { font-size: 23px; }
